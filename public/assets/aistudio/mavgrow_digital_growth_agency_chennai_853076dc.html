@@ -1,0 +1,1823 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MavGrow | Website Design &amp; Digital Marketing in Chennai</title>
+  <meta name="description" content="MavGrow helps Chennai shops, salons, restaurants, and clinics get more customers with websites, Google Maps, SEO, and social media. Book a free consultation." />
+
+  <!-- Google Fonts: Plus Jakarta Sans, Inter & Caveat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+            body: ['Inter', '"Plus Jakarta Sans"', 'sans-serif'],
+            hand: ['"Caveat"', 'cursive'],
+          },
+          colors: {
+            navy: {
+              950: '#040B1A',
+              900: '#07152E',
+              800: '#0B1E40',
+            },
+            neon: {
+              green: '#22FF88',
+              emerald: '#1CE375',
+              cyan: '#00D4FF',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg-deep: #040B1A;
+      --bg-mid: #07152E;
+      --neon-green: #22FF88;
+      --neon-emerald: #1CE375;
+      --neon-cyan: #00D4FF;
+    }
+
+    body {
+      background-color: var(--bg-deep);
+      color: #F8FAFC;
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ==================== HEADER & NAVIGATION STYLES ==================== */
+    .announcement-bar {
+      background: linear-gradient(90deg, #040B1A 0%, #081C3B 50%, #040B1A 100%);
+      border-bottom: 1px solid rgba(0, 212, 255, 0.22);
+    }
+
+    .glass-header {
+      background: rgba(4, 11, 26, 0.72);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .glass-header.scrolled {
+      background: rgba(4, 11, 26, 0.9);
+      box-shadow: 0 14px 40px -10px rgba(0, 0, 0, 0.7), 0 1px 0 rgba(34, 255, 136, 0.16);
+      border-bottom-color: rgba(34, 255, 136, 0.18);
+    }
+
+    .header-inner {
+      height: 76px;
+      transition: height 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .glass-header.scrolled .header-inner {
+      height: 64px;
+    }
+
+    /* Floating Glass Nav Dock */
+    .nav-dock {
+      background: rgba(9, 23, 48, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 8px 24px rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(16px);
+    }
+
+    .nav-pill {
+      position: relative;
+      color: #CBD5E1;
+      transition: color 0.22s ease, background-color 0.22s ease;
+    }
+
+    .nav-pill:hover {
+      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .nav-pill.active {
+      color: #FFFFFF;
+      background: rgba(34, 255, 136, 0.12);
+    }
+
+    .nav-pill.active::after {
+      content: '';
+      position: absolute;
+      left: 22%;
+      right: 22%;
+      bottom: 3px;
+      height: 2.5px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #00D4FF, #22FF88);
+      box-shadow: 0 0 10px rgba(34, 255, 136, 0.9);
+    }
+
+    /* Glassmorphic Dropdown Panel */
+    .dropdown-panel {
+      background: rgba(6, 18, 40, 0.95);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(0, 212, 255, 0.22);
+      box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.8), 0 0 28px rgba(34, 255, 136, 0.08);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px) scale(0.98);
+      transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
+    }
+
+    .dropdown-group:hover .dropdown-panel,
+    .dropdown-group.open .dropdown-panel {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+    }
+
+    .dropdown-group:hover .dropdown-chevron,
+    .dropdown-group.open .dropdown-chevron {
+      transform: rotate(180deg);
+      color: #22FF88;
+    }
+
+    /* Primary Neon CTA with Periodic Diagonal Light-Shimmer */
+    .btn-neon-shimmer {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #1FE879 0%, #38FF9C 100%);
+      color: #04101F;
+      box-shadow: 0 6px 26px rgba(34, 255, 136, 0.36);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+    }
+
+    .btn-neon-shimmer::before {
+      content: '';
+      position: absolute;
+      top: -40%;
+      left: -60%;
+      width: 45%;
+      height: 180%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+      transform: rotate(25deg);
+      animation: shimmerSweep 4.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .btn-neon-shimmer:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 34px rgba(34, 255, 136, 0.54);
+      filter: brightness(1.04);
+    }
+
+    @keyframes shimmerSweep {
+      0%, 62% { left: -65%; }
+      100% { left: 135%; }
+    }
+
+    /* Secondary Frosted Glass Button */
+    .btn-outline-cyan {
+      background: rgba(7, 21, 46, 0.62);
+      border: 1px solid rgba(0, 212, 255, 0.42);
+      color: #FFFFFF;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 0 20px rgba(0, 212, 255, 0.12);
+      transition: all 0.25s ease;
+    }
+
+    .btn-outline-cyan:hover {
+      background: rgba(0, 212, 255, 0.12);
+      border-color: #22FF88;
+      box-shadow: 0 0 26px rgba(34, 255, 136, 0.22);
+      transform: translateY(-2px);
+    }
+
+    /* Animated Hamburger Icon */
+    .hamburger-line {
+      transition: transform 0.3s ease, opacity 0.2s ease;
+      transform-origin: center;
+    }
+    .hamburger-btn.is-open .line-1 { transform: translateY(6px) rotate(45deg); }
+    .hamburger-btn.is-open .line-2 { opacity: 0; }
+    .hamburger-btn.is-open .line-3 { transform: translateY(-6px) rotate(-45deg); }
+
+    /* Mobile Drawer Slide-Over */
+    .mobile-drawer {
+      transform: translateX(100%);
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .mobile-drawer.open {
+      transform: translateX(0);
+    }
+    .mobile-drawer .drawer-item {
+      opacity: 0;
+      transform: translateX(18px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    .mobile-drawer.open .drawer-item {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* ==================== HERO ATMOSPHERE & 3D SHOWCASE ==================== */
+    .hero-atmosphere {
+      background:
+        radial-gradient(circle at 14% 22%, rgba(0, 212, 255, 0.16) 0%, transparent 44%),
+        radial-gradient(circle at 84% 28%, rgba(34, 255, 136, 0.16) 0%, transparent 46%),
+        radial-gradient(circle at 54% 78%, rgba(0, 212, 255, 0.1) 0%, transparent 45%),
+        linear-gradient(180deg, #040B1A 0%, #07152E 58%, #040B1A 100%);
+    }
+
+    .dot-grid-bg {
+      background-image: radial-gradient(rgba(148, 163, 184, 0.18) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    @keyframes auroraPulse {
+      0%, 100% { transform: scale(1) translate(0, 0); opacity: 0.45; }
+      50% { transform: scale(1.12) translate(16px, -14px); opacity: 0.7; }
+    }
+    .aurora-orb {
+      animation: auroraPulse 9s ease-in-out infinite;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-9px); }
+    }
+    @keyframes floatMedium {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    .animate-float-slow { animation: floatSlow 5.5s ease-in-out infinite; }
+    .animate-float-med { animation: floatMedium 4.6s ease-in-out 0.9s infinite; }
+
+    /* Animated Brush Underline */
+    .brush-path {
+      stroke-dasharray: 340;
+      stroke-dashoffset: 340;
+      animation: drawBrush 1.3s ease-out 0.35s forwards;
+    }
+    .brush-path-2 {
+      stroke-dasharray: 280;
+      stroke-dashoffset: 280;
+      animation: drawBrush 1.1s ease-out 0.7s forwards;
+    }
+    @keyframes drawBrush {
+      to { stroke-dashoffset: 0; }
+    }
+
+    /* 3D Perspective Container */
+    .showcase-stage {
+      perspective: 1200px;
+    }
+    .showcase-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.25s ease-out;
+    }
+
+    /* ==================== GLASS CARDS & GENERAL UI ==================== */
+    .glass-card {
+      background: rgba(9, 23, 49, 0.66);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .glass-card:hover {
+      border-color: rgba(34, 255, 136, 0.46);
+      box-shadow: 0 14px 38px -10px rgba(34, 255, 136, 0.18), 0 0 22px rgba(0, 212, 255, 0.08);
+      transform: translateY(-4px);
+    }
+
+    .glass-card-static {
+      background: rgba(9, 23, 49, 0.68);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .glass-featured {
+      background: linear-gradient(145deg, rgba(14, 44, 76, 0.84), rgba(9, 23, 49, 0.74));
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(34, 255, 136, 0.58);
+      box-shadow: 0 0 34px rgba(34, 255, 136, 0.14);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .glass-featured:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 42px -8px rgba(34, 255, 136, 0.28);
+    }
+
+    /* Highlight Pulse when clicked from Services Dropdown */
+    @keyframes serviceRingPulse {
+      0% { box-shadow: 0 0 0 0 rgba(34, 255, 136, 0.75); border-color: #22FF88; }
+      70% { box-shadow: 0 0 0 16px rgba(34, 255, 136, 0); border-color: #00D4FF; }
+      100% { box-shadow: 0 0 0 0 rgba(34, 255, 136, 0); }
+    }
+    .service-highlight {
+      animation: serviceRingPulse 1.3s ease-out 2;
+    }
+
+    .text-neon-gradient {
+      background: linear-gradient(90deg, #22FF88 0%, #38FF9C 48%, #00D4FF 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* FAQ Accordion */
+    .faq-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, opacity 0.3s ease;
+      opacity: 0;
+    }
+    .faq-item.open .faq-content {
+      max-height: 260px;
+      opacity: 1;
+    }
+    .faq-item.open .faq-chevron {
+      transform: rotate(180deg);
+      color: #22FF88;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #040B1A; }
+    ::-webkit-scrollbar-thumb { background: #132C58; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #22FF88; }
+  </style>
+</head>
+<body class="antialiased selection:bg-neon-green selection:text-navy-950">
+
+  <!-- ==================== 1. STICKY HEADER WRAPPER ==================== -->
+  <div id="header-wrapper" class="fixed top-0 left-0 right-0 z-50">
+    <!-- Dismissible Top Announcement Bar -->
+    <div id="announcement-bar" class="announcement-bar text-xs sm:text-sm">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 flex-wrap justify-center sm:justify-start mx-auto sm:mx-0">
+          <span class="relative flex h-2 w-2 shrink-0">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-neon-green opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-neon-green"></span>
+          </span>
+          <span class="text-slate-200 font-medium">
+            <span class="text-white font-semibold">Chennai Local Businesses:</span> Get a Free 15-Minute Website &amp; Google Maps Audit
+          </span>
+          <a href="#contact" onclick="selectService('Complete Growth Package')" class="inline-flex items-center gap-1 font-bold text-neon-green hover:text-neon-cyan transition-colors whitespace-nowrap">
+            <span>Claim Free Audit</span>
+            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+          </a>
+        </div>
+        <button id="dismiss-announcement" type="button" class="text-slate-400 hover:text-white transition-colors p-1 shrink-0" aria-label="Dismiss announcement">
+          <i class="fa-solid fa-xmark text-sm"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Frosted Glass Navigation Bar -->
+    <header id="main-header" class="glass-header relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="header-inner flex items-center justify-between gap-4">
+
+          <!-- Left: Brand Logo -->
+          <a href="#top" class="flex items-center gap-3 group focus:outline-none shrink-0" aria-label="MavGrow Home">
+            <div class="w-10 h-10 rounded-xl bg-navy-900/90 border border-neon-cyan/35 shadow-[0_0_20px_rgba(34,255,136,0.2)] flex items-center justify-center transition-transform duration-300 group-hover:scale-105 group-hover:border-neon-green/60">
+              <svg class="w-6 h-6" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="mavLogoGrad" x1="4" y1="36" x2="36" y2="4" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#00D4FF" />
+                    <stop offset="100%" stop-color="#22FF88" />
+                  </linearGradient>
+                </defs>
+                <rect x="6" y="24" width="6" height="10" rx="2" fill="url(#mavLogoGrad)" />
+                <rect x="17" y="18" width="6" height="16" rx="2" fill="url(#mavLogoGrad)" />
+                <rect x="28" y="11" width="6" height="23" rx="2" fill="url(#mavLogoGrad)" />
+                <path d="M5 19L16 11.5L23.5 14.5L35 4.5M35 4.5H27.5M35 4.5V12" stroke="url(#mavLogoGrad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <span class="text-2xl font-extrabold tracking-tight leading-none">
+              <span class="text-white">Mav</span><span class="text-neon-green drop-shadow-[0_0_12px_rgba(34,255,136,0.45)]">Grow</span>
+            </span>
+          </a>
+
+          <!-- Center: Floating Glass Navigation Dock (Desktop) -->
+          <nav class="hidden lg:flex items-center gap-1 px-2 py-1.5 rounded-full nav-dock text-[13.5px] font-semibold" aria-label="Primary Navigation">
+            <a href="#top" data-spy="top" class="nav-pill active px-3.5 py-2 rounded-full">Home</a>
+
+            <!-- Services Dropdown -->
+            <div class="relative dropdown-group" id="services-dropdown">
+              <button type="button" data-spy="services" class="nav-pill px-3.5 py-2 rounded-full inline-flex items-center gap-1.5 focus:outline-none" aria-expanded="false" onclick="toggleDropdown('services-dropdown')">
+                <span>Services</span>
+                <i class="fa-solid fa-chevron-down text-[10px] dropdown-chevron transition-transform duration-200"></i>
+              </button>
+              <div class="dropdown-panel absolute left-1/2 -translate-x-1/2 top-full pt-3 w-[540px] rounded-2xl pointer-events-auto">
+                <div class="p-4 grid grid-cols-2 gap-2.5">
+                  <button type="button" onclick="goToServiceCard('srv-web')" class="flex items-start gap-3 p-3 rounded-xl hover:bg-white/5 text-left transition-colors group/item">
+                    <span class="w-9 h-9 rounded-lg bg-neon-cyan/15 text-neon-cyan flex items-center justify-center shrink-0"><i class="fa-solid fa-laptop-code"></i></span>
+                    <span>
+                      <span class="block text-sm font-bold text-white group-hover/item:text-neon-green">Website Development</span>
+                      <span class="block text-[11px] text-slate-400 mt-0.5">Fast, mobile-first sites for calls &amp; bookings</span>
+                    </span>
+                  </button>
+                  <button type="button" onclick="goToServiceCard('srv-seo')" class="flex items-start gap-3 p-3 rounded-xl hover:bg-white/5 text-left transition-colors group/item">
+                    <span class="w-9 h-9 rounded-lg bg-neon-green/15 text-neon-green flex items-center justify-center shrink-0"><i class="fa-solid fa-magnifying-glass-location"></i></span>
+                    <span>
+                      <span class="block text-sm font-bold text-white group-hover/item:text-neon-green">Local SEO</span>
+                      <span class="block text-[11px] text-slate-400 mt-0.5">Rank higher for "near me" Google searches</span>
+                    </span>
+                  </button>
+                  <button type="button" onclick="goToServiceCard('srv-social')" class="flex items-start gap-3 p-3 rounded-xl hover:bg-white/5 text-left transition-colors group/item">
+                    <span class="w-9 h-9 rounded-lg bg-pink-500/15 text-pink-400 flex items-center justify-center shrink-0"><i class="fa-solid fa-hashtag"></i></span>
+                    <span>
+                      <span class="block text-sm font-bold text-white group-hover/item:text-neon-green">Social Media Marketing</span>
+                      <span class="block text-[11px] text-slate-400 mt-0.5">Consistent branded posts for local audiences</span>
+                    </span>
+                  </button>
+                  <button type="button" onclick="goToServiceCard('srv-gbp')" class="flex items-start gap-3 p-3 rounded-xl hover:bg-white/5 text-left transition-colors group/item">
+                    <span class="w-9 h-9 rounded-lg bg-amber-500/15 text-amber-400 flex items-center justify-center shrink-0"><i class="fa-solid fa-location-dot"></i></span>
+                    <span>
+                      <span class="block text-sm font-bold text-white group-hover/item:text-neon-green">Google Business Profile</span>
+                      <span class="block text-[11px] text-slate-400 mt-0.5">Stand out on Google Maps with 5-star trust</span>
+                    </span>
+                  </button>
+                  <button type="button" onclick="goToServiceCard('srv-growth')" class="flex items-start gap-3 p-3 rounded-xl bg-neon-green/10 border border-neon-green/30 hover:bg-neon-green/15 text-left transition-colors group/item">
+                    <span class="w-9 h-9 rounded-lg bg-neon-green/20 text-neon-green flex items-center justify-center shrink-0"><i class="fa-solid fa-rocket"></i></span>
+                    <span>
+                      <span class="block text-sm font-bold text-neon-green">Complete Growth Package</span>
+                      <span class="block text-[11px] text-slate-300 mt-0.5">Website + SEO + Social in one simple plan</span>
+                    </span>
+                  </button>
+                  <button type="button" onclick="goToServiceCard('srv-brand')" class="flex items-start gap-3 p-3 rounded-xl hover:bg-white/5 text-left transition-colors group/item">
+                    <span class="w-9 h-9 rounded-lg bg-purple-500/15 text-purple-400 flex items-center justify-center shrink-0"><i class="fa-solid fa-pen-nib"></i></span>
+                    <span>
+                      <span class="block text-sm font-bold text-white group-hover/item:text-neon-green">Branding &amp; Graphic Design</span>
+                      <span class="block text-[11px] text-slate-400 mt-0.5">Clean logo &amp; memorable visual identity</span>
+                    </span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <a href="#process" data-spy="process" class="nav-pill px-3.5 py-2 rounded-full">Process</a>
+
+            <!-- Our Work Dropdown -->
+            <div class="relative dropdown-group" id="work-dropdown">
+              <button type="button" data-spy="work" class="nav-pill px-3.5 py-2 rounded-full inline-flex items-center gap-1.5 focus:outline-none" aria-expanded="false" onclick="toggleDropdown('work-dropdown')">
+                <span>Our Work</span>
+                <i class="fa-solid fa-chevron-down text-[10px] dropdown-chevron transition-transform duration-200"></i>
+              </button>
+              <div class="dropdown-panel absolute left-1/2 -translate-x-1/2 top-full pt-3 w-[340px] rounded-2xl">
+                <div class="p-3.5 space-y-2">
+                  <div class="px-2 pb-1 text-[10px] font-bold uppercase tracking-wider text-neon-cyan">Concept Projects · Live Previews</div>
+                  <button type="button" onclick="openDemoModal('salon'); closeAllDropdowns();" class="w-full flex items-center justify-between gap-3 p-2.5 rounded-xl hover:bg-white/5 text-left transition-colors">
+                    <div class="flex items-center gap-3">
+                      <span class="w-8 h-8 rounded-lg bg-rose-500/20 text-rose-300 flex items-center justify-center"><i class="fa-solid fa-scissors text-xs"></i></span>
+                      <div>
+                        <div class="text-sm font-bold text-white">Glow Studio</div>
+                        <div class="text-[11px] text-slate-400">Salon Website Concept</div>
+                      </div>
+                    </div>
+                    <span class="text-[11px] font-bold text-neon-green">Preview →</span>
+                  </button>
+                  <button type="button" onclick="openDemoModal('restaurant'); closeAllDropdowns();" class="w-full flex items-center justify-between gap-3 p-2.5 rounded-xl hover:bg-white/5 text-left transition-colors">
+                    <div class="flex items-center gap-3">
+                      <span class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-300 flex items-center justify-center"><i class="fa-solid fa-utensils text-xs"></i></span>
+                      <div>
+                        <div class="text-sm font-bold text-white">Spice Route</div>
+                        <div class="text-[11px] text-slate-400">Restaurant Website Concept</div>
+                      </div>
+                    </div>
+                    <span class="text-[11px] font-bold text-neon-green">Preview →</span>
+                  </button>
+                  <button type="button" onclick="openDemoModal('clinic'); closeAllDropdowns();" class="w-full flex items-center justify-between gap-3 p-2.5 rounded-xl hover:bg-white/5 text-left transition-colors">
+                    <div class="flex items-center gap-3">
+                      <span class="w-8 h-8 rounded-lg bg-sky-500/20 text-sky-300 flex items-center justify-center"><i class="fa-solid fa-tooth text-xs"></i></span>
+                      <div>
+                        <div class="text-sm font-bold text-white">CarePlus Dental</div>
+                        <div class="text-[11px] text-slate-400">Clinic Website Concept</div>
+                      </div>
+                    </div>
+                    <span class="text-[11px] font-bold text-neon-green">Preview →</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <a href="#about" data-spy="about" class="nav-pill px-3.5 py-2 rounded-full">About</a>
+            <a href="#faq" data-spy="faq" class="nav-pill px-3.5 py-2 rounded-full">FAQ</a>
+            <a href="#contact" data-spy="contact" class="nav-pill px-3.5 py-2 rounded-full">Contact</a>
+          </nav>
+
+          <!-- Right: Action Cluster -->
+          <div class="flex items-center gap-2.5 shrink-0">
+            <!-- Glowing WhatsApp Quick-Chat Button with Tooltip -->
+            <div class="relative group hidden sm:block">
+              <a href="https://wa.me/919800000000?text=Hi%20MavGrow!%20I%27d%20like%20a%20free%20consultation%20for%20my%20business." target="_blank" rel="noopener noreferrer" aria-label="Quick Chat on WhatsApp" class="w-10 h-10 rounded-full bg-navy-900/90 border border-neon-green/45 text-neon-green hover:bg-neon-green hover:text-navy-950 shadow-[0_0_18px_rgba(34,255,136,0.25)] flex items-center justify-center transition-all duration-200">
+                <i class="fa-brands fa-whatsapp text-lg"></i>
+              </a>
+              <span class="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity absolute right-0 top-full mt-2 px-2.5 py-1 rounded-lg bg-navy-950 border border-white/15 text-[11px] font-semibold text-white whitespace-nowrap shadow-xl">
+                Chat on WhatsApp
+              </span>
+            </div>
+
+            <!-- High-Impact Shimmer Primary CTA -->
+            <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-extrabold btn-neon-shimmer">
+              <i class="fa-regular fa-calendar-check"></i>
+              <span>Get a Free Consultation</span>
+              <i class="fa-solid fa-arrow-right text-xs"></i>
+            </a>
+
+            <!-- Animated Mobile Hamburger Button -->
+            <button id="mobile-menu-btn" type="button" class="hamburger-btn lg:hidden w-11 h-11 rounded-xl bg-navy-900/90 border border-white/15 flex flex-col items-center justify-center gap-1.5 focus:outline-none" aria-label="Toggle Menu" aria-expanded="false">
+              <span class="hamburger-line line-1 w-5 h-0.5 bg-white rounded-full"></span>
+              <span class="hamburger-line line-2 w-5 h-0.5 bg-neon-green rounded-full"></span>
+              <span class="hamburger-line line-3 w-5 h-0.5 bg-white rounded-full"></span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Thin Neon Scroll Progress Bar -->
+      <div class="absolute bottom-0 left-0 right-0 h-[2px] bg-white/5 overflow-hidden">
+        <div id="scroll-progress" class="h-full w-0 bg-gradient-to-r from-neon-cyan via-neon-green to-neon-emerald shadow-[0_0_10px_#22FF88]"></div>
+      </div>
+    </header>
+  </div>
+
+  <!-- Full-Height Frosted Glass Mobile Slide-Over Drawer -->
+  <div id="mobile-backdrop" class="fixed inset-0 z-40 bg-navy-950/75 backdrop-blur-sm hidden lg:hidden"></div>
+  <aside id="mobile-drawer" class="mobile-drawer fixed top-0 right-0 bottom-0 z-50 w-[84%] max-w-sm bg-navy-950/95 backdrop-blur-2xl border-l border-white/10 p-6 flex flex-col justify-between lg:hidden overflow-y-auto">
+    <div>
+      <div class="flex items-center justify-between pb-5 border-b border-white/10">
+        <span class="text-xl font-extrabold text-white">Mav<span class="text-neon-green">Grow</span></span>
+        <button id="close-drawer-btn" type="button" class="w-9 h-9 rounded-xl bg-white/5 text-slate-300 hover:text-white flex items-center justify-center" aria-label="Close navigation menu">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <nav class="mt-6 space-y-1.5">
+        <a href="#top" class="drawer-item mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-white hover:bg-white/5 hover:text-neon-green" style="transition-delay: 40ms;">Home</a>
+        <a href="#services" class="drawer-item mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-200 hover:bg-white/5 hover:text-neon-green" style="transition-delay: 80ms;">Services</a>
+        <a href="#process" class="drawer-item mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-200 hover:bg-white/5 hover:text-neon-green" style="transition-delay: 120ms;">Process</a>
+        <a href="#work" class="drawer-item mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-200 hover:bg-white/5 hover:text-neon-green" style="transition-delay: 160ms;">Our Work</a>
+        <a href="#about" class="drawer-item mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-200 hover:bg-white/5 hover:text-neon-green" style="transition-delay: 200ms;">About</a>
+        <a href="#faq" class="drawer-item mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-200 hover:bg-white/5 hover:text-neon-green" style="transition-delay: 240ms;">FAQ</a>
+        <a href="#contact" class="drawer-item mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-200 hover:bg-white/5 hover:text-neon-green" style="transition-delay: 280ms;">Contact</a>
+      </nav>
+    </div>
+
+    <div class="pt-6 border-t border-white/10 space-y-3 drawer-item" style="transition-delay: 320ms;">
+      <a href="#contact" class="mobile-nav-link w-full py-3.5 px-5 rounded-full text-sm font-extrabold btn-neon-shimmer inline-flex items-center justify-center gap-2">
+        <i class="fa-regular fa-calendar-check"></i>
+        <span>Get a Free Consultation</span>
+      </a>
+      <a href="https://wa.me/919800000000?text=Hi%20MavGrow!%20I%27d%20like%20a%20free%20consultation." target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-5 rounded-full text-sm font-bold btn-outline-cyan inline-flex items-center justify-center gap-2">
+        <i class="fa-brands fa-whatsapp text-neon-green text-base"></i>
+        <span>Chat on WhatsApp</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- ==================== 2. SHOW-STOPPING HERO HEADER SECTION ==================== -->
+  <section id="top" class="relative hero-atmosphere pt-36 sm:pt-40 pb-10 lg:pt-44 lg:pb-12 overflow-hidden">
+    <!-- Subtle Dot-Grid Texture -->
+    <div class="absolute inset-0 dot-grid-bg opacity-35 pointer-events-none"></div>
+
+    <!-- Ambient Animated Aurora Orbs -->
+    <div class="aurora-orb absolute -top-24 -left-24 w-96 h-96 rounded-full bg-neon-cyan/20 blur-[110px] pointer-events-none"></div>
+    <div class="aurora-orb absolute top-16 -right-24 w-[420px] h-[420px] rounded-full bg-neon-green/18 blur-[120px] pointer-events-none" style="animation-delay: 2.5s;"></div>
+
+    <!-- Subtle Glowing Chennai Temple Gopuram Silhouette on Far-Right Horizon -->
+    <svg class="absolute bottom-24 right-0 w-72 h-72 opacity-20 pointer-events-none hidden md:block" viewBox="0 0 240 240" fill="none">
+      <defs>
+        <linearGradient id="gopuramGlow" x1="120" y1="20" x2="120" y2="230" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#22FF88" />
+          <stop offset="100%" stop-color="#00D4FF" stop-opacity="0.1" />
+        </linearGradient>
+      </defs>
+      <path d="M88 230 L96 185 L104 148 L112 112 L120 74 L128 112 L136 148 L144 185 L152 230 Z" stroke="url(#gopuramGlow)" stroke-width="1.6" fill="rgba(34,255,136,0.05)"/>
+      <line x1="94" y1="192" x2="146" y2="192" stroke="#22FF88" stroke-width="1.2" opacity="0.7"/>
+      <line x1="100" y1="162" x2="140" y2="162" stroke="#22FF88" stroke-width="1.2" opacity="0.7"/>
+      <line x1="106" y1="132" x2="134" y2="132" stroke="#22FF88" stroke-width="1.2" opacity="0.7"/>
+      <line x1="112" y1="104" x2="128" y2="104" stroke="#22FF88" stroke-width="1.2" opacity="0.7"/>
+      <circle cx="120" cy="68" r="3.5" fill="#22FF88"/>
+      <circle cx="114" cy="72" r="2" fill="#00D4FF"/>
+      <circle cx="126" cy="72" r="2" fill="#00D4FF"/>
+    </svg>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+
+        <!-- Hero Left Column -->
+        <div class="lg:col-span-6 space-y-6">
+          <!-- Glowing Glass Pill Badge -->
+          <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-navy-900/85 border border-neon-cyan/45 shadow-[0_0_24px_rgba(0,212,255,0.22)]">
+            <i class="fa-solid fa-rocket text-neon-cyan text-sm"></i>
+            <span class="text-xs sm:text-sm font-semibold text-slate-100 tracking-wide">Digital Growth Partner for Chennai Local Businesses</span>
+            <span class="relative flex h-2.5 w-2.5">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-neon-green opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-neon-green"></span>
+            </span>
+          </div>
+
+          <!-- High-Contrast H1 Headline -->
+          <h1 class="text-4xl sm:text-5xl xl:text-[3.65rem] font-extrabold leading-[1.08] tracking-tight text-white">
+            Get More <br />
+            <span class="relative inline-block text-neon-gradient pb-2">
+              Local Customers
+              <!-- Animated Hand-Drawn Neon Green Double-Brush Underline -->
+              <svg class="absolute left-0 -bottom-1 w-full h-4 overflow-visible" viewBox="0 0 320 18" fill="none" preserveAspectRatio="none">
+                <path class="brush-path" d="M4 11C84 3 210 2 316 9" stroke="#22FF88" stroke-width="3.6" stroke-linecap="round"/>
+                <path class="brush-path-2" d="M48 16C125 11 225 10 296 14" stroke="#00D4FF" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+              </svg>
+            </span>
+            <br />
+            for Your Business
+          </h1>
+
+          <!-- Subtext -->
+          <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-xl font-body">
+            Fast websites, Google Maps, SEO, and social media for shops, salons, restaurants, and clinics in Chennai—built to bring you more calls, bookings, and walk-ins.
+          </p>
+
+          <!-- Dual CTA Row -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
+            <a href="#contact" class="inline-flex items-center justify-center gap-3 px-7 py-3.5 rounded-full btn-neon-shimmer">
+              <i class="fa-solid fa-rocket text-base"></i>
+              <span class="text-left leading-tight">
+                <span class="block text-sm sm:text-base font-extrabold">Get a Free Consultation</span>
+                <span class="block text-[10.5px] font-bold opacity-80">No Obligation · Free Quote</span>
+              </span>
+              <i class="fa-solid fa-arrow-right text-sm"></i>
+            </a>
+
+            <a href="#services" class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full text-sm sm:text-base font-semibold btn-outline-cyan">
+              <i class="fa-solid fa-play text-xs text-neon-green"></i>
+              <span>Explore Our Services</span>
+            </a>
+          </div>
+
+          <!-- Trust Line -->
+          <div class="flex flex-wrap items-center gap-x-6 gap-y-2.5 pt-2 text-xs sm:text-sm font-medium text-slate-200">
+            <div class="flex items-center gap-2">
+              <i class="fa-solid fa-circle-check text-neon-green drop-shadow-[0_0_8px_rgba(34,255,136,0.6)]"></i>
+              <span>Built for Chennai Businesses</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <i class="fa-solid fa-circle-check text-neon-green drop-shadow-[0_0_8px_rgba(34,255,136,0.6)]"></i>
+              <span>Clear Pricing</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <i class="fa-solid fa-circle-check text-neon-green drop-shadow-[0_0_8px_rgba(34,255,136,0.6)]"></i>
+              <span>Direct WhatsApp Support</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Right Column: Interactive 3D Glassmorphic Growth Showcase -->
+        <div class="lg:col-span-6 relative showcase-stage">
+          <!-- Ambient Glow Behind Showcase -->
+          <div class="absolute -inset-6 bg-gradient-to-tr from-neon-cyan/20 via-neon-green/20 to-transparent rounded-full blur-3xl pointer-events-none"></div>
+
+          <!-- Handwritten Script Accent -->
+          <div class="hidden sm:block absolute -top-9 right-2 z-30 text-right transform -rotate-6 pointer-events-none">
+            <p class="font-hand text-2xl sm:text-3xl text-white leading-none drop-shadow-[0_2px_12px_rgba(34,255,136,0.45)]">
+              Grow Locally...<br />
+              <span class="text-neon-green">Grow Bigger!</span>
+            </p>
+            <svg class="w-28 h-3 ml-auto mt-0.5" viewBox="0 0 120 12" fill="none">
+              <path d="M4 8C42 2 84 2 116 7" stroke="#22FF88" stroke-width="2.6" stroke-linecap="round"/>
+            </svg>
+          </div>
+
+          <!-- Interactive 3D Tilt Wrapper -->
+          <div id="hero-3d-stage" class="showcase-3d relative pt-4 pb-6 sm:pr-14">
+            <!-- Glowing Tilted Laptop Display -->
+            <div class="relative rounded-2xl p-3.5 sm:p-4 bg-gradient-to-b from-slate-800/90 to-navy-950/95 border border-white/15 shadow-[0_28px_70px_rgba(0,0,0,0.75)]">
+              <!-- Laptop Top Bar -->
+              <div class="flex items-center justify-between pb-3 mb-3 border-b border-white/10">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-neon-green/80"></span>
+                </div>
+                <span class="text-[11px] font-medium text-slate-400">MavGrow Growth Analytics · Chennai</span>
+                <span class="text-[10px] px-2 py-0.5 rounded-full bg-neon-green/15 text-neon-green font-bold">Live</span>
+              </div>
+
+              <!-- 2x2 Floating KPI Widgets -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <!-- KPI 1: Local Leads -->
+                <div class="rounded-xl p-3.5 bg-navy-900/90 border border-neon-cyan/35 animate-float-slow">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-semibold text-slate-300">Local Leads</span>
+                    <i class="fa-solid fa-arrow-trend-up text-neon-green text-xs"></i>
+                  </div>
+                  <div class="text-2xl font-extrabold text-neon-green mt-1">+238%</div>
+                  <svg class="w-full h-10 mt-1" viewBox="0 0 140 36" fill="none">
+                    <path d="M2 30 L28 24 L52 27 L82 14 L106 17 L138 4" stroke="#22FF88" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M2 30 L28 24 L52 27 L82 14 L106 17 L138 4 L138 36 L2 36 Z" fill="url(#sparkLead)" opacity="0.28"/>
+                    <defs>
+                      <linearGradient id="sparkLead" x1="0" y1="0" x2="0" y2="36" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#22FF88"/>
+                        <stop offset="1" stop-color="#22FF88" stop-opacity="0"/>
+                      </linearGradient>
+                    </defs>
+                  </svg>
+                </div>
+
+                <!-- KPI 2: Growth Trends Bar + Curve -->
+                <div class="rounded-xl p-3.5 bg-navy-900/90 border border-white/10">
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-semibold text-slate-300">Growth Trends</span>
+                    <span class="text-[10px] text-neon-cyan font-bold">6 Months</span>
+                  </div>
+                  <div class="relative flex items-end justify-between gap-1.5 h-16 pt-2">
+                    <div class="w-full bg-neon-cyan/30 rounded-t h-[30%]"></div>
+                    <div class="w-full bg-neon-cyan/45 rounded-t h-[46%]"></div>
+                    <div class="w-full bg-neon-cyan/60 rounded-t h-[58%]"></div>
+                    <div class="w-full bg-neon-cyan/75 rounded-t h-[72%]"></div>
+                    <div class="w-full bg-neon-green/80 rounded-t h-[86%]"></div>
+                    <div class="w-full bg-neon-green rounded-t h-[100%] shadow-[0_0_14px_rgba(34,255,136,0.55)]"></div>
+                  </div>
+                </div>
+
+                <!-- KPI 3: Google Maps #1 Ranked -->
+                <div class="rounded-xl p-3.5 bg-navy-900/90 border border-white/10">
+                  <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-lg bg-rose-500/15 border border-rose-500/30 flex items-center justify-center text-rose-400">
+                      <i class="fa-solid fa-location-dot text-base"></i>
+                    </div>
+                    <div>
+                      <div class="text-xs font-bold text-white">Google Maps</div>
+                      <div class="text-[11px] text-amber-400 tracking-tight">★★★★★</div>
+                    </div>
+                  </div>
+                  <div class="mt-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-neon-green/15 border border-neon-green/45 text-neon-green text-[11px] font-bold shadow-[0_0_12px_rgba(34,255,136,0.2)]">
+                    <i class="fa-solid fa-trophy text-[10px]"></i> #1 Ranked
+                  </div>
+                </div>
+
+                <!-- KPI 4: Website Traffic -->
+                <div class="rounded-xl p-3.5 bg-navy-900/90 border border-neon-green/30">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-semibold text-slate-300">Website Traffic</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-neon-cyan"></i>
+                  </div>
+                  <div class="text-xl font-extrabold text-white mt-1">+195%</div>
+                  <svg class="w-full h-8 mt-1" viewBox="0 0 120 28" fill="none">
+                    <path d="M2 24 Q 25 22, 42 14 T 82 11 T 118 3" stroke="#00D4FF" stroke-width="2.4" stroke-linecap="round"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <!-- Overlapping Sleek Smartphone Mockup (Google Business Profile Preview) -->
+            <div class="mt-4 sm:mt-0 sm:absolute sm:-bottom-4 sm:right-0 w-full sm:w-52 rounded-[28px] p-2.5 bg-slate-900 border-2 border-slate-600/75 shadow-[0_24px_55px_rgba(0,0,0,0.8)] animate-float-med z-20">
+              <div class="bg-white rounded-[20px] overflow-hidden text-slate-900">
+                <div class="h-16 bg-gradient-to-r from-navy-900 via-sky-900 to-emerald-900 p-2.5 flex items-end justify-between">
+                  <div class="text-white">
+                    <div class="text-[11px] font-bold leading-tight">Chennai Local Store</div>
+                    <div class="text-[9px] text-slate-300">Anna Nagar, Chennai</div>
+                  </div>
+                  <span class="w-6 h-6 rounded-full bg-white flex items-center justify-center shadow text-xs font-extrabold text-blue-600">G</span>
+                </div>
+                <div class="p-2.5 space-y-2">
+                  <div class="flex items-center gap-1 text-xs">
+                    <span class="font-extrabold text-slate-900">4.8</span>
+                    <span class="text-amber-400 text-[11px]">★★★★★</span>
+                    <span class="text-[10px] text-slate-500">(148)</span>
+                  </div>
+                  <div class="text-[10px] font-semibold text-emerald-600">Open · Closes 9 PM</div>
+
+                  <div class="grid grid-cols-3 gap-1 pt-1 text-center">
+                    <div class="py-1.5 rounded-lg bg-blue-50 text-blue-600 text-[9px] font-bold">
+                      <i class="fa-solid fa-phone block mb-0.5 text-[10px]"></i>Call
+                    </div>
+                    <div class="py-1.5 rounded-lg bg-blue-50 text-blue-600 text-[9px] font-bold">
+                      <i class="fa-solid fa-diamond-turn-right block mb-0.5 text-[10px]"></i>Directions
+                    </div>
+                    <div class="py-1.5 rounded-lg bg-blue-50 text-blue-600 text-[9px] font-bold">
+                      <i class="fa-solid fa-globe block mb-0.5 text-[10px]"></i>Website
+                    </div>
+                  </div>
+
+                  <div class="h-12 rounded-lg bg-emerald-50 border border-emerald-200 relative overflow-hidden flex items-center justify-center">
+                    <div class="absolute inset-0 opacity-40" style="background-image: linear-gradient(90deg, #94a3b8 1px, transparent 1px), linear-gradient(#94a3b8 1px, transparent 1px); background-size: 14px 14px;"></div>
+                    <i class="fa-solid fa-location-dot text-rose-500 text-base relative z-10 drop-shadow"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Bottom Feature Strip (5-Column Frosted Glass Bar) -->
+      <div class="mt-14 lg:mt-16 glass-card-static rounded-2xl p-4 sm:p-5 border border-white/10">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 lg:gap-0 lg:divide-x divide-white/10">
+          <div class="flex items-center gap-3 lg:px-4">
+            <div class="w-10 h-10 rounded-xl bg-neon-cyan/15 text-neon-cyan flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-globe text-lg"></i>
+            </div>
+            <span class="text-xs sm:text-sm font-semibold text-slate-100 leading-snug">Modern Websites &amp; Business Growth</span>
+          </div>
+          <div class="flex items-center gap-3 lg:px-4">
+            <div class="w-10 h-10 rounded-xl bg-neon-green/15 text-neon-green flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-map-location-dot text-lg"></i>
+            </div>
+            <span class="text-xs sm:text-sm font-semibold text-slate-100 leading-snug">Google Maps Ranking &amp; SEO</span>
+          </div>
+          <div class="flex items-center gap-3 lg:px-4">
+            <div class="w-10 h-10 rounded-xl bg-pink-500/15 text-pink-400 flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-bullhorn text-lg"></i>
+            </div>
+            <span class="text-xs sm:text-sm font-semibold text-slate-100 leading-snug">Social Media Marketing</span>
+          </div>
+          <div class="flex items-center gap-3 lg:px-4">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-chart-simple text-lg"></i>
+            </div>
+            <span class="text-xs sm:text-sm font-semibold text-slate-100 leading-snug">Analytics &amp; Performance Tracking</span>
+          </div>
+          <div class="flex items-center gap-3 lg:px-4">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-neon-green flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-headset text-lg"></i>
+            </div>
+            <span class="text-xs sm:text-sm font-semibold text-slate-100 leading-snug">Ongoing Support</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtle Hero Bottom Trust Bar -->
+      <div class="mt-5 px-5 py-3.5 rounded-2xl bg-navy-950/75 border border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+        <div class="flex flex-wrap items-center justify-center md:justify-start gap-x-6 gap-y-2 text-slate-300 font-medium">
+          <span class="inline-flex items-center gap-2"><i class="fa-solid fa-compass text-neon-cyan"></i> Chennai-Focused Local Strategy</span>
+          <span class="inline-flex items-center gap-2"><i class="fa-solid fa-bolt text-neon-green"></i> Mobile-First Fast Delivery</span>
+          <span class="inline-flex items-center gap-2">
+            <svg class="w-4 h-4 text-neon-green" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M6 21L8 14L10 8L12 3L14 8L16 14L18 21H6Z" stroke-linejoin="round"/>
+              <line x1="8" y1="15" x2="16" y2="15"/>
+              <line x1="9.5" y1="10.5" x2="14.5" y2="10.5"/>
+            </svg>
+            Chennai's Local Digital Growth Partner
+          </span>
+        </div>
+        <span class="font-hand text-xl sm:text-2xl text-neon-green tracking-wide">Let's Grow Your Business Together!</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. SERVICES SECTION ==================== -->
+  <section id="services" class="py-20 lg:py-24 relative scroll-mt-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+        <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-neon-green/10 text-neon-green border border-neon-green/30 mb-4">Our Services</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+          Everything You Need to Be Found, Trusted, and Chosen
+        </h2>
+        <p class="mt-4 text-slate-300 text-base sm:text-lg">
+          Practical digital services designed specifically for local businesses.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- 1. Website Development -->
+        <div id="srv-web" class="glass-card rounded-2xl p-7 flex flex-col justify-between reveal">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-neon-cyan/15 border border-neon-cyan/30 text-neon-cyan flex items-center justify-center text-xl mb-5">
+              <i class="fa-solid fa-laptop-code"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2.5">Website Development</h3>
+            <p class="text-slate-300 text-sm leading-relaxed">
+              A fast, mobile-friendly website designed to get you more calls, bookings, and WhatsApp enquiries.
+            </p>
+          </div>
+          <button type="button" onclick="selectService('Website')" class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-neon-green hover:text-white transition-colors w-fit">
+            <span>Request This Service</span>
+            <i class="fa-solid fa-arrow-right text-xs"></i>
+          </button>
+        </div>
+
+        <!-- 2. Local SEO -->
+        <div id="srv-seo" class="glass-card rounded-2xl p-7 flex flex-col justify-between reveal">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-neon-green/15 border border-neon-green/30 text-neon-green flex items-center justify-center text-xl mb-5">
+              <i class="fa-solid fa-magnifying-glass-location"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2.5">Local SEO</h3>
+            <p class="text-slate-300 text-sm leading-relaxed">
+              Show up on Google when nearby customers search "near me" for what you sell.
+            </p>
+          </div>
+          <button type="button" onclick="selectService('SEO')" class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-neon-green hover:text-white transition-colors w-fit">
+            <span>Request This Service</span>
+            <i class="fa-solid fa-arrow-right text-xs"></i>
+          </button>
+        </div>
+
+        <!-- 3. Social Media Marketing -->
+        <div id="srv-social" class="glass-card rounded-2xl p-7 flex flex-col justify-between reveal">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-pink-500/15 border border-pink-500/30 text-pink-400 flex items-center justify-center text-xl mb-5">
+              <i class="fa-solid fa-hashtag"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2.5">Social Media Marketing</h3>
+            <p class="text-slate-300 text-sm leading-relaxed">
+              Consistent, branded posts that keep your business active and visible to local audiences.
+            </p>
+          </div>
+          <button type="button" onclick="selectService('Social Media')" class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-neon-green hover:text-white transition-colors w-fit">
+            <span>Request This Service</span>
+            <i class="fa-solid fa-arrow-right text-xs"></i>
+          </button>
+        </div>
+
+        <!-- 4. Google Business Profile -->
+        <div id="srv-gbp" class="glass-card rounded-2xl p-7 flex flex-col justify-between reveal">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center text-xl mb-5">
+              <i class="fa-solid fa-location-dot"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2.5">Google Business Profile</h3>
+            <p class="text-slate-300 text-sm leading-relaxed">
+              Get found on Google Maps with accurate details, photos, and a strong review setup.
+            </p>
+          </div>
+          <button type="button" onclick="selectService('Google Business Profile')" class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-neon-green hover:text-white transition-colors w-fit">
+            <span>Request This Service</span>
+            <i class="fa-solid fa-arrow-right text-xs"></i>
+          </button>
+        </div>
+
+        <!-- 5. Complete Growth Package -->
+        <div id="srv-growth" class="glass-featured rounded-2xl p-7 flex flex-col justify-between relative reveal">
+          <span class="absolute top-5 right-5 px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wide bg-neon-green text-navy-950 shadow">
+            Most Popular
+          </span>
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-neon-green/20 border border-neon-green/50 text-neon-green flex items-center justify-center text-xl mb-5">
+              <i class="fa-solid fa-rocket"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2.5">Complete Growth Package</h3>
+            <p class="text-slate-200 text-sm leading-relaxed">
+              Website, SEO, and social media combined into one simple plan to steadily grow your business.
+            </p>
+          </div>
+          <button type="button" onclick="selectService('Complete Growth Package')" class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-neon-green hover:text-white transition-colors w-fit">
+            <span>Request This Service</span>
+            <i class="fa-solid fa-arrow-right text-xs"></i>
+          </button>
+        </div>
+
+        <!-- 6. Branding & Graphic Design -->
+        <div id="srv-brand" class="glass-card rounded-2xl p-7 flex flex-col justify-between reveal">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-purple-500/15 border border-purple-500/30 text-purple-400 flex items-center justify-center text-xl mb-5">
+              <i class="fa-solid fa-pen-nib"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2.5">Branding &amp; Graphic Design</h3>
+            <p class="text-slate-300 text-sm leading-relaxed">
+              A clean logo and visual identity that make your business look professional and memorable.
+            </p>
+          </div>
+          <button type="button" onclick="selectService('Branding')" class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-neon-green hover:text-white transition-colors w-fit">
+            <span>Request This Service</span>
+            <i class="fa-solid fa-arrow-right text-xs"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. OUR PROCESS SECTION ==================== -->
+  <section id="process" class="py-20 lg:py-24 bg-navy-900/40 border-y border-white/5 relative scroll-mt-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+        <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-neon-cyan/10 text-neon-cyan border border-neon-cyan/30 mb-4">Our Process</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Simple Steps, Clear Results</h2>
+        <p class="mt-4 text-slate-300 text-base sm:text-lg">
+          We handle the technical work so you can focus on running your business.
+        </p>
+      </div>
+
+      <div class="relative">
+        <div class="hidden lg:block absolute top-10 left-[12%] right-[12%] h-0.5 bg-gradient-to-r from-neon-cyan/40 via-neon-green/65 to-neon-cyan/40"></div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 relative z-10">
+          <div class="glass-card rounded-2xl p-6 text-center reveal">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-navy-950 border-2 border-neon-green/60 shadow-[0_0_24px_rgba(34,255,136,0.25)] flex items-center justify-center text-xl font-extrabold text-neon-green mb-5">01</div>
+            <h3 class="text-lg font-bold text-white mb-2">Discover</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">A quick 15-minute call or WhatsApp chat to understand your business and goals.</p>
+          </div>
+          <div class="glass-card rounded-2xl p-6 text-center reveal">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-navy-950 border-2 border-neon-cyan/60 shadow-[0_0_24px_rgba(0,212,255,0.25)] flex items-center justify-center text-xl font-extrabold text-neon-cyan mb-5">02</div>
+            <h3 class="text-lg font-bold text-white mb-2">Build</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">We design and build your website or campaign—you simply review and approve.</p>
+          </div>
+          <div class="glass-card rounded-2xl p-6 text-center reveal">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-navy-950 border-2 border-neon-green/60 shadow-[0_0_24px_rgba(34,255,136,0.25)] flex items-center justify-center text-xl font-extrabold text-neon-green mb-5">03</div>
+            <h3 class="text-lg font-bold text-white mb-2">Launch</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">We take everything live and test it thoroughly on mobile and desktop.</p>
+          </div>
+          <div class="glass-card rounded-2xl p-6 text-center reveal">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-navy-950 border-2 border-neon-cyan/60 shadow-[0_0_24px_rgba(0,212,255,0.25)] flex items-center justify-center text-xl font-extrabold text-neon-cyan mb-5">04</div>
+            <h3 class="text-lg font-bold text-white mb-2">Grow</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">We track performance and support you as your business grows.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. OUR WORK (CONCEPT PROJECTS) ==================== -->
+  <section id="work" class="py-20 lg:py-24 relative scroll-mt-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+        <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-neon-green/10 text-neon-green border border-neon-green/30 mb-4">Our Work</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Projects That Show What We Can Build</h2>
+        <p class="mt-4 text-slate-300 text-base sm:text-lg">
+          Sample concepts created to demonstrate our design quality and local-business focus.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-7">
+        <!-- Card 1: Glow Studio -->
+        <div class="glass-card rounded-2xl overflow-hidden flex flex-col reveal">
+          <div class="h-44 p-5 bg-gradient-to-br from-rose-950 via-fuchsia-950 to-navy-900 border-b border-white/10 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-white/15 text-rose-200 backdrop-blur">Concept Project</span>
+              <span class="text-xs font-semibold text-rose-200"><i class="fa-solid fa-scissors mr-1"></i>Salon</span>
+            </div>
+            <div class="bg-navy-950/75 backdrop-blur rounded-xl p-3 border border-white/10">
+              <div class="flex items-center justify-between text-xs font-bold text-white">
+                <span>Glow Studio · T. Nagar</span>
+                <span class="text-neon-green">₹499+</span>
+              </div>
+              <div class="mt-2 flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-200 text-[10px]">Haircut</span>
+                <span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-200 text-[10px]">Facial</span>
+                <span class="ml-auto px-2 py-0.5 rounded bg-neon-green text-navy-950 text-[10px] font-bold">1-Tap Book</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-xl font-bold text-white">Glow Studio — Salon Website</h3>
+              <div class="mt-4 space-y-3 text-sm">
+                <div>
+                  <span class="text-xs font-bold uppercase tracking-wider text-neon-cyan">Goal</span>
+                  <p class="text-slate-300 mt-0.5">Make it easy for busy customers to check service prices and book on their phone.</p>
+                </div>
+                <div>
+                  <span class="text-xs font-bold uppercase tracking-wider text-neon-green">What We Built</span>
+                  <p class="text-slate-300 mt-0.5">Fast mobile-first website with a clean service menu and 1-tap WhatsApp booking.</p>
+                </div>
+              </div>
+            </div>
+            <button type="button" onclick="openDemoModal('salon')" class="mt-6 w-full py-3 rounded-xl font-bold text-sm btn-outline-cyan flex items-center justify-center gap-2">
+              <i class="fa-solid fa-eye text-neon-green"></i>
+              <span>View Live Demo</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 2: Spice Route -->
+        <div class="glass-card rounded-2xl overflow-hidden flex flex-col reveal">
+          <div class="h-44 p-5 bg-gradient-to-br from-amber-950 via-orange-950 to-navy-900 border-b border-white/10 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-white/15 text-amber-200 backdrop-blur">Concept Project</span>
+              <span class="text-xs font-semibold text-amber-200"><i class="fa-solid fa-utensils mr-1"></i>Restaurant</span>
+            </div>
+            <div class="bg-navy-950/75 backdrop-blur rounded-xl p-3 border border-white/10">
+              <div class="flex items-center justify-between text-xs font-bold text-white">
+                <span>Spice Route · Velachery</span>
+                <span class="text-amber-400">4.7 ★</span>
+              </div>
+              <div class="mt-2 flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-200 text-[10px]">Digital Menu</span>
+                <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-200 text-[10px]">Maps</span>
+                <span class="ml-auto px-2 py-0.5 rounded bg-neon-green text-navy-950 text-[10px] font-bold">Order Now</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-xl font-bold text-white">Spice Route — Restaurant Website</h3>
+              <div class="mt-4 space-y-3 text-sm">
+                <div>
+                  <span class="text-xs font-bold uppercase tracking-wider text-neon-cyan">Goal</span>
+                  <p class="text-slate-300 mt-0.5">Help nearby diners find the menu, location, and table booking details in seconds.</p>
+                </div>
+                <div>
+                  <span class="text-xs font-bold uppercase tracking-wider text-neon-green">What We Built</span>
+                  <p class="text-slate-300 mt-0.5">Visual digital menu, Google Maps integration, and direct call/WhatsApp ordering.</p>
+                </div>
+              </div>
+            </div>
+            <button type="button" onclick="openDemoModal('restaurant')" class="mt-6 w-full py-3 rounded-xl font-bold text-sm btn-outline-cyan flex items-center justify-center gap-2">
+              <i class="fa-solid fa-eye text-neon-green"></i>
+              <span>View Live Demo</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 3: CarePlus -->
+        <div class="glass-card rounded-2xl overflow-hidden flex flex-col reveal">
+          <div class="h-44 p-5 bg-gradient-to-br from-sky-950 via-teal-950 to-navy-900 border-b border-white/10 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-white/15 text-sky-200 backdrop-blur">Concept Project</span>
+              <span class="text-xs font-semibold text-sky-200"><i class="fa-solid fa-tooth mr-1"></i>Dental Clinic</span>
+            </div>
+            <div class="bg-navy-950/75 backdrop-blur rounded-xl p-3 border border-white/10">
+              <div class="flex items-center justify-between text-xs font-bold text-white">
+                <span>CarePlus Dental · Adyar</span>
+                <span class="text-neon-cyan">Open Today</span>
+              </div>
+              <div class="mt-2 flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-200 text-[10px]">Doctors</span>
+                <span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-200 text-[10px]">Treatments</span>
+                <span class="ml-auto px-2 py-0.5 rounded bg-neon-green text-navy-950 text-[10px] font-bold">Book Visit</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-xl font-bold text-white">CarePlus — Dental Clinic Website</h3>
+              <div class="mt-4 space-y-3 text-sm">
+                <div>
+                  <span class="text-xs font-bold uppercase tracking-wider text-neon-cyan">Goal</span>
+                  <p class="text-slate-300 mt-0.5">Build trust with first-time patients and simplify appointment requests.</p>
+                </div>
+                <div>
+                  <span class="text-xs font-bold uppercase tracking-wider text-neon-green">What We Built</span>
+                  <p class="text-slate-300 mt-0.5">Clean clinic profile, doctor details, treatment list, and instant appointment enquiry form.</p>
+                </div>
+              </div>
+            </div>
+            <button type="button" onclick="openDemoModal('clinic')" class="mt-6 w-full py-3 rounded-xl font-bold text-sm btn-outline-cyan flex items-center justify-center gap-2">
+              <i class="fa-solid fa-eye text-neon-green"></i>
+              <span>View Live Demo</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. ABOUT US SECTION ==================== -->
+  <section id="about" class="py-20 lg:py-24 bg-navy-900/40 border-y border-white/5 scroll-mt-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-6 reveal">
+          <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-neon-cyan/10 text-neon-cyan border border-neon-cyan/30">About Us</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+            Built to Help Local Businesses Compete Online
+          </h2>
+          <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+            Many great shops and service providers lose customers simply because they are hard to find on Google or don't have a professional online presence. MavGrow was started to fix that with simple, reliable digital solutions at honest prices.
+          </p>
+
+          <div class="glass-card-static rounded-2xl p-5 border-l-4 border-l-neon-green">
+            <div class="text-xs font-bold uppercase tracking-wider text-neon-green mb-2">Our Promise</div>
+            <p class="text-white font-semibold text-base flex items-start gap-2.5">
+              <i class="fa-solid fa-circle-check text-neon-green mt-1 shrink-0"></i>
+              <span>Clear communication, transparent pricing, and work you can actually see.</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 reveal">
+          <div class="glass-card rounded-3xl p-7 sm:p-8 relative overflow-hidden">
+            <i class="fa-solid fa-quote-right absolute top-6 right-6 text-5xl text-neon-green/10"></i>
+            <div class="flex items-center gap-4 mb-5">
+              <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-neon-cyan to-neon-green text-navy-950 font-extrabold text-xl flex items-center justify-center shadow-lg">
+                MK
+              </div>
+              <div>
+                <div class="text-lg font-bold text-white">Manoj Kumar</div>
+                <div class="text-xs font-semibold text-neon-green">Founder — MavGrow, Chennai</div>
+              </div>
+            </div>
+            <p class="text-slate-200 text-base leading-relaxed italic">
+              "I started MavGrow to give local Chennai businesses the same clean design and online visibility that big brands enjoy, without agency confusion or high costs."
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. FAQ SECTION ==================== -->
+  <section id="faq" class="py-20 lg:py-24 scroll-mt-24">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12 reveal">
+        <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-neon-green/10 text-neon-green border border-neon-green/30 mb-4">FAQ</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Common Questions</h2>
+      </div>
+
+      <div class="space-y-4 reveal">
+        <div class="faq-item glass-card-static rounded-2xl overflow-hidden open">
+          <button type="button" class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between gap-4 focus:outline-none">
+            <span class="font-bold text-white text-base">How long does it take to build a website?</span>
+            <i class="fa-solid fa-chevron-down faq-chevron text-slate-400 transition-transform duration-300"></i>
+          </button>
+          <div class="faq-content px-6">
+            <p class="pb-5 text-slate-300 text-sm sm:text-base leading-relaxed">
+              Typically 1 to 2 weeks, depending on the number of pages and features you need.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-item glass-card-static rounded-2xl overflow-hidden">
+          <button type="button" class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between gap-4 focus:outline-none">
+            <span class="font-bold text-white text-base">How much do your services cost?</span>
+            <i class="fa-solid fa-chevron-down faq-chevron text-slate-400 transition-transform duration-300"></i>
+          </button>
+          <div class="faq-content px-6">
+            <p class="pb-5 text-slate-300 text-sm sm:text-base leading-relaxed">
+              Pricing depends on your requirements. We offer straightforward packages built for small and local businesses—message us for a free, no-obligation quote.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-item glass-card-static rounded-2xl overflow-hidden">
+          <button type="button" class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between gap-4 focus:outline-none">
+            <span class="font-bold text-white text-base">Do I need to know anything technical?</span>
+            <i class="fa-solid fa-chevron-down faq-chevron text-slate-400 transition-transform duration-300"></i>
+          </button>
+          <div class="faq-content px-6">
+            <p class="pb-5 text-slate-300 text-sm sm:text-base leading-relaxed">
+              Not at all. We handle the setup, design, and updates for you, and explain everything in plain language.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-item glass-card-static rounded-2xl overflow-hidden">
+          <button type="button" class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between gap-4 focus:outline-none">
+            <span class="font-bold text-white text-base">Can I start with just one service?</span>
+            <i class="fa-solid fa-chevron-down faq-chevron text-slate-400 transition-transform duration-300"></i>
+          </button>
+          <div class="faq-content px-6">
+            <p class="pb-5 text-slate-300 text-sm sm:text-base leading-relaxed">
+              Yes. You can start with a Google Business Profile setup or a simple website, and add more services whenever you are ready.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 8. CONTACT SECTION ==================== -->
+  <section id="contact" class="py-20 lg:py-24 bg-navy-900/50 border-t border-white/5 relative scroll-mt-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+        <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-neon-cyan/10 text-neon-cyan border border-neon-cyan/30 mb-4">Contact Us</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Let's Talk About Your Business</h2>
+        <p class="mt-4 text-slate-300 text-base sm:text-lg">
+          Tell us what you need and we'll reply within a few hours (or by the next business day).
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Left Column: Direct Contact Card -->
+        <div class="lg:col-span-5 glass-card-static rounded-3xl p-7 sm:p-8 space-y-6 reveal">
+          <div>
+            <h3 class="text-xl font-bold text-white mb-2">Prefer a quick chat?</h3>
+            <p class="text-sm text-slate-300">Message us directly on WhatsApp for a fast response about your website or Google Maps setup.</p>
+          </div>
+
+          <a href="https://wa.me/919800000000?text=Hi%20MavGrow!%20I%27d%20like%20a%20free%20consultation%20for%20my%20business%20in%20Chennai." target="_blank" rel="noopener noreferrer" class="w-full py-4 px-6 rounded-full font-extrabold text-base btn-neon-shimmer inline-flex items-center justify-center gap-2.5">
+            <i class="fa-brands fa-whatsapp text-xl"></i>
+            <span>Chat on WhatsApp</span>
+          </a>
+
+          <div class="space-y-4 pt-4 border-t border-white/10 text-sm">
+            <div class="flex items-center gap-3.5 text-slate-200">
+              <div class="w-10 h-10 rounded-xl bg-neon-green/15 text-neon-green flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-phone"></i>
+              </div>
+              <div>
+                <div class="text-xs text-slate-400">Phone / WhatsApp</div>
+                <div class="font-semibold">+91 98XXX XXXXX</div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3.5 text-slate-200">
+              <div class="w-10 h-10 rounded-xl bg-neon-cyan/15 text-neon-cyan flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-envelope"></i>
+              </div>
+              <div>
+                <div class="text-xs text-slate-400">Email</div>
+                <div class="font-semibold">hello@mavgrow.in</div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3.5 text-slate-200">
+              <div class="w-10 h-10 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-location-dot"></i>
+              </div>
+              <div>
+                <div class="text-xs text-slate-400">Location</div>
+                <div class="font-semibold">Chennai, India</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-white/10 text-xs text-slate-400 flex items-center gap-2">
+            <i class="fa-solid fa-shield-halved text-neon-green"></i>
+            <span>100% free consultation · Clear pricing · No pushy sales calls.</span>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive Consultation Form -->
+        <div class="lg:col-span-7 glass-card-static rounded-3xl p-7 sm:p-8 reveal">
+          <form id="contact-form" class="space-y-5" novalidate>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="name" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Name *</label>
+                <input id="name" name="name" type="text" required placeholder="Your full name" class="w-full px-4 py-3.5 rounded-xl bg-navy-950/80 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-neon-green transition-colors" />
+              </div>
+              <div>
+                <label for="phone" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Phone / WhatsApp Number *</label>
+                <input id="phone" name="phone" type="tel" required placeholder="+91 98XXX XXXXX" class="w-full px-4 py-3.5 rounded-xl bg-navy-950/80 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-neon-green transition-colors" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="businessType" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Business Type</label>
+                <input id="businessType" name="businessType" type="text" placeholder="e.g., Salon, Shop, Clinic, Restaurant" class="w-full px-4 py-3.5 rounded-xl bg-navy-950/80 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-neon-green transition-colors" />
+              </div>
+              <div>
+                <label for="service" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Service Needed</label>
+                <select id="service" name="service" class="w-full px-4 py-3.5 rounded-xl bg-navy-950/90 border border-white/15 text-white focus:outline-none focus:border-neon-green transition-colors">
+                  <option value="Website">Website</option>
+                  <option value="SEO">SEO</option>
+                  <option value="Social Media">Social Media</option>
+                  <option value="Google Business Profile">Google Business Profile</option>
+                  <option value="Complete Growth Package" selected>Complete Growth Package</option>
+                  <option value="Branding">Branding</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="message" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Message (Optional)</label>
+              <textarea id="message" name="message" rows="3" placeholder="Tell us briefly about your business or goals..." class="w-full px-4 py-3.5 rounded-xl bg-navy-950/80 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-neon-green transition-colors resize-none"></textarea>
+            </div>
+
+            <div id="form-error" class="hidden text-sm text-rose-400 bg-rose-500/10 border border-rose-500/30 rounded-xl px-4 py-3">
+              Please fill in your Name and Phone / WhatsApp Number.
+            </div>
+
+            <button type="submit" class="w-full py-4 px-6 rounded-full font-extrabold text-base btn-neon-shimmer inline-flex items-center justify-center gap-2">
+              <span>Get My Free Consultation</span>
+              <i class="fa-solid fa-arrow-right text-sm"></i>
+            </button>
+          </form>
+
+          <!-- Confirmation State -->
+          <div id="form-success" class="hidden text-center py-8 space-y-5">
+            <div class="w-16 h-16 mx-auto rounded-full bg-neon-green/20 border border-neon-green text-neon-green flex items-center justify-center text-3xl">
+              <i class="fa-solid fa-check"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white">Thank you! We've received your enquiry and will contact you shortly.</h3>
+            <p class="text-sm text-slate-300">Want an even faster reply? Send your details directly on WhatsApp.</p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+              <a id="wa-prefill-link" href="#" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-full text-sm font-bold btn-neon-shimmer inline-flex items-center gap-2">
+                <i class="fa-brands fa-whatsapp text-base"></i>
+                <span>Send on WhatsApp</span>
+              </a>
+              <button type="button" id="reset-form-btn" class="px-6 py-3 rounded-full text-sm font-semibold btn-outline-cyan">
+                Submit Another Enquiry
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 9. FOOTER ==================== -->
+  <footer class="bg-navy-950 border-t border-white/10 pt-14 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-10 border-b border-white/10">
+        <div class="space-y-3 max-w-sm">
+          <a href="#top" class="inline-flex items-center gap-2.5">
+            <svg class="w-8 h-8" viewBox="0 0 40 40" fill="none">
+              <rect x="6" y="24" width="6" height="10" rx="2" fill="#00D4FF" />
+              <rect x="16" y="18" width="6" height="16" rx="2" fill="#1CE375" />
+              <rect x="26" y="11" width="6" height="23" rx="2" fill="#22FF88" />
+              <path d="M5 19L16 12L23 15L34 5M34 5H27M34 5V12" stroke="#22FF88" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span class="text-xl font-extrabold text-white">Mav<span class="text-neon-green">Grow</span></span>
+          </a>
+          <p class="text-sm text-slate-400">
+            MavGrow — Digital Growth for Local Businesses in Chennai.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-slate-300">
+          <a href="#services" class="hover:text-neon-green transition-colors">Services</a>
+          <a href="#process" class="hover:text-neon-green transition-colors">Process</a>
+          <a href="#work" class="hover:text-neon-green transition-colors">Our Work</a>
+          <a href="#about" class="hover:text-neon-green transition-colors">About</a>
+          <a href="#faq" class="hover:text-neon-green transition-colors">FAQ</a>
+          <a href="#contact" class="hover:text-neon-green transition-colors">Contact</a>
+          <button type="button" onclick="openPrivacyModal()" class="hover:text-neon-green transition-colors">Privacy Policy</button>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <a href="#contact" aria-label="Instagram" class="w-10 h-10 rounded-xl glass-card-static flex items-center justify-center text-slate-300 hover:text-neon-green hover:border-neon-green/50 transition-all">
+            <i class="fa-brands fa-instagram"></i>
+          </a>
+          <a href="#contact" aria-label="LinkedIn" class="w-10 h-10 rounded-xl glass-card-static flex items-center justify-center text-slate-300 hover:text-neon-cyan hover:border-neon-cyan/50 transition-all">
+            <i class="fa-brands fa-linkedin-in"></i>
+          </a>
+          <a href="#contact" aria-label="Facebook" class="w-10 h-10 rounded-xl glass-card-static flex items-center justify-center text-slate-300 hover:text-neon-cyan hover:border-neon-cyan/50 transition-all">
+            <i class="fa-brands fa-facebook-f"></i>
+          </a>
+          <a href="https://wa.me/919800000000" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="w-10 h-10 rounded-xl glass-card-static flex items-center justify-center text-slate-300 hover:text-neon-green hover:border-neon-green/50 transition-all">
+            <i class="fa-brands fa-whatsapp"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="pt-8 text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+        <span>© 2026 MavGrow. All rights reserved.</span>
+        <span>Crafted for Chennai Local Businesses</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== FLOATING WHATSAPP BUTTON WITH PULSE RING ==================== -->
+  <div class="fixed bottom-5 right-5 z-40">
+    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-neon-green opacity-35"></span>
+    <a href="https://wa.me/919800000000?text=Hi%20MavGrow!%20I%27d%20like%20to%20discuss%20growing%20my%20business%20online." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" class="relative w-14 h-14 rounded-full btn-neon-shimmer flex items-center justify-center text-2xl shadow-[0_8px_28px_rgba(34,255,136,0.48)]">
+      <i class="fa-brands fa-whatsapp"></i>
+    </a>
+  </div>
+
+  <!-- ==================== CONCEPT PROJECT LIVE DEMO MODAL ==================== -->
+  <div id="demo-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-950/85 backdrop-blur-md">
+    <div class="glass-card-static rounded-3xl max-w-lg w-full overflow-hidden border border-white/15 shadow-2xl">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-navy-900/90">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-neon-green">Interactive Concept Preview</span>
+          <h3 id="demo-modal-title" class="text-lg font-bold text-white"></h3>
+        </div>
+        <button type="button" onclick="closeDemoModal()" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/15 text-slate-300 flex items-center justify-center" aria-label="Close modal">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="demo-modal-body" class="p-6 max-h-[75vh] overflow-y-auto space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- ==================== PRIVACY POLICY MODAL ==================== -->
+  <div id="privacy-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-950/85 backdrop-blur-md">
+    <div class="glass-card-static rounded-3xl max-w-lg w-full overflow-hidden border border-white/15 shadow-2xl">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-navy-900/90">
+        <h3 class="text-lg font-bold text-white">Privacy Policy</h3>
+        <button type="button" onclick="closePrivacyModal()" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/15 text-slate-300 flex items-center justify-center" aria-label="Close Privacy Policy">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="p-6 text-sm text-slate-300 space-y-3 max-h-[70vh] overflow-y-auto leading-relaxed">
+        <p><strong class="text-white">Information We Collect:</strong> When you submit an enquiry on MavGrow, we collect your name, phone/WhatsApp number, business type, and message solely to respond to your consultation request.</p>
+        <p><strong class="text-white">How We Use It:</strong> We use your details only to contact you with a quote or consultation. We never sell, rent, or spam your contact information.</p>
+        <p><strong class="text-white">Contact:</strong> For any privacy questions or data removal requests, email us at <span class="text-neon-green">hello@mavgrow.in</span>.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== INTERACTIVE JAVASCRIPT ==================== -->
+  <script>
+    // 1. Dismissible Top Announcement Bar
+    const announcementBar = document.getElementById('announcement-bar');
+    const dismissAnnouncement = document.getElementById('dismiss-announcement');
+    dismissAnnouncement.addEventListener('click', () => {
+      announcementBar.style.display = 'none';
+    });
+
+    // 2. Sticky Header Shrink + Scroll Progress Bar
+    const mainHeader = document.getElementById('main-header');
+    const scrollProgress = document.getElementById('scroll-progress');
+
+    function handleScroll() {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      scrollProgress.style.width = `${progress}%`;
+
+      if (scrollTop > 30) {
+        mainHeader.classList.add('scrolled');
+      } else {
+        mainHeader.classList.remove('scrolled');
+      }
+    }
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
+
+    // 3. Dynamic Scroll-Spy for Floating Nav Dock
+    const sections = ['top', 'services', 'process', 'work', 'about', 'faq', 'contact'];
+    const spyLinks = document.querySelectorAll('[data-spy]');
+
+    const spyObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute('id');
+          spyLinks.forEach(link => {
+            link.classList.toggle('active', link.getAttribute('data-spy') === id);
+          });
+        }
+      });
+    }, { rootMargin: '-35% 0px -55% 0px' });
+
+    sections.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) spyObserver.observe(el);
+    });
+
+    // 4. Desktop Dropdown Menus (Click + Outside Click Close)
+    function toggleDropdown(id) {
+      const target = document.getElementById(id);
+      const isOpen = target.classList.contains('open');
+      closeAllDropdowns();
+      if (!isOpen) target.classList.add('open');
+    }
+    function closeAllDropdowns() {
+      document.querySelectorAll('.dropdown-group').forEach(el => el.classList.remove('open'));
+    }
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.dropdown-group')) closeAllDropdowns();
+    });
+
+    // Scroll to Specific Service Card & Highlight It
+    function goToServiceCard(cardId) {
+      closeAllDropdowns();
+      const card = document.getElementById(cardId);
+      if (card) {
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        card.classList.remove('service-highlight');
+        void card.offsetWidth;
+        card.classList.add('service-highlight');
+      }
+    }
+
+    // 5. Mobile Slide-Over Drawer
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    const mobileBackdrop = document.getElementById('mobile-backdrop');
+    const closeDrawerBtn = document.getElementById('close-drawer-btn');
+
+    function openDrawer() {
+      mobileDrawer.classList.add('open');
+      mobileBackdrop.classList.remove('hidden');
+      mobileMenuBtn.classList.add('is-open');
+      mobileMenuBtn.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeDrawer() {
+      mobileDrawer.classList.remove('open');
+      mobileBackdrop.classList.add('hidden');
+      mobileMenuBtn.classList.remove('is-open');
+      mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileDrawer.classList.contains('open') ? closeDrawer() : openDrawer();
+    });
+    closeDrawerBtn.addEventListener('click', closeDrawer);
+    mobileBackdrop.addEventListener('click', closeDrawer);
+    document.querySelectorAll('.mobile-nav-link').forEach(link => link.addEventListener('click', closeDrawer));
+
+    // 6. Interactive 3D Mouse Tilt on Hero Showcase (Desktop Only)
+    const hero3DStage = document.getElementById('hero-3d-stage');
+    if (hero3DStage && window.matchMedia('(pointer: fine)').matches) {
+      hero3DStage.addEventListener('mousemove', (e) => {
+        const rect = hero3DStage.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        hero3DStage.style.transform = `rotateY(${x * 8}deg) rotateX(${-y * 6}deg)`;
+      });
+      hero3DStage.addEventListener('mouseleave', () => {
+        hero3DStage.style.transform = 'rotateY(0deg) rotateX(0deg)';
+      });
+    }
+
+    // 7. Service Card -> Pre-fill Contact Dropdown & Scroll
+    function selectService(serviceName) {
+      const selectEl = document.getElementById('service');
+      if (selectEl) selectEl.value = serviceName;
+      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // 8. FAQ Accordion
+    document.querySelectorAll('.faq-toggle').forEach(btn => {
+      btn.addEventListener('click', () => {
+        btn.closest('.faq-item').classList.toggle('open');
+      });
+    });
+
+    // 9. Concept Project Live Demo Modals
+    const demoData = {
+      salon: {
+        title: 'Glow Studio — Salon Website',
+        html: `
+          <div class="rounded-2xl p-4 bg-gradient-to-r from-rose-950 to-fuchsia-950 border border-rose-500/30">
+            <div class="text-xs text-rose-200 font-semibold">T. Nagar, Chennai · Open 10 AM – 8:30 PM</div>
+            <div class="text-lg font-extrabold text-white mt-1">Glow Studio Hair &amp; Beauty</div>
+            <div class="text-xs text-amber-300 mt-1">★★★★★ 4.9 (210+ Local Reviews)</div>
+          </div>
+          <div class="space-y-2.5">
+            <div class="text-xs font-bold uppercase tracking-wider text-neon-cyan">Popular Services</div>
+            <div class="flex justify-between items-center p-3 rounded-xl bg-navy-950/70 border border-white/10 text-sm">
+              <span class="text-white font-medium">Haircut &amp; Styling</span>
+              <span class="font-bold text-neon-green">₹499</span>
+            </div>
+            <div class="flex justify-between items-center p-3 rounded-xl bg-navy-950/70 border border-white/10 text-sm">
+              <span class="text-white font-medium">Bridal &amp; Party Makeup</span>
+              <span class="font-bold text-neon-green">₹4,500</span>
+            </div>
+            <div class="flex justify-between items-center p-3 rounded-xl bg-navy-950/70 border border-white/10 text-sm">
+              <span class="text-white font-medium">Hydra Glow Facial</span>
+              <span class="font-bold text-neon-green">₹1,299</span>
+            </div>
+          </div>
+          <a href="#contact" onclick="closeDemoModal(); selectService('Website');" class="w-full py-3.5 rounded-full font-bold text-sm btn-neon-shimmer flex items-center justify-center gap-2">
+            <i class="fa-brands fa-whatsapp text-base"></i>
+            <span>Want a Salon Website Like This? Enquire Now</span>
+          </a>
+        `
+      },
+      restaurant: {
+        title: 'Spice Route — Restaurant Website',
+        html: `
+          <div class="rounded-2xl p-4 bg-gradient-to-r from-amber-950 to-orange-950 border border-amber-500/30">
+            <div class="text-xs text-amber-200 font-semibold">Velachery, Chennai · Dine-in &amp; Takeaway</div>
+            <div class="text-lg font-extrabold text-white mt-1">Spice Route Kitchen</div>
+            <div class="text-xs text-emerald-300 mt-1">Open Now · Closes 11:00 PM</div>
+          </div>
+          <div class="space-y-2.5">
+            <div class="text-xs font-bold uppercase tracking-wider text-neon-cyan">Chef's Specials</div>
+            <div class="flex justify-between items-center p-3 rounded-xl bg-navy-950/70 border border-white/10 text-sm">
+              <span class="text-white font-medium">Chettinad Chicken Biryani</span>
+              <span class="font-bold text-neon-green">₹280</span>
+            </div>
+            <div class="flex justify-between items-center p-3 rounded-xl bg-navy-950/70 border border-white/10 text-sm">
+              <span class="text-white font-medium">Paneer Butter Masala + 2 Naan</span>
+              <span class="font-bold text-neon-green">₹240</span>
+            </div>
+            <div class="flex justify-between items-center p-3 rounded-xl bg-navy-950/70 border border-white/10 text-sm">
+              <span class="text-white font-medium">South Indian Filter Coffee</span>
+              <span class="font-bold text-neon-green">₹60</span>
+            </div>
+          </div>
+          <a href="#contact" onclick="closeDemoModal(); selectService('Website');" class="w-full py-3.5 rounded-full font-bold text-sm btn-neon-shimmer flex items-center justify-center gap-2">
+            <i class="fa-solid fa-utensils"></i>
+            <span>Build This for Your Restaurant</span>
+          </a>
+        `
+      },
+      clinic: {
+        title: 'CarePlus — Dental Clinic Website',
+        html: `
+          <div class="rounded-2xl p-4 bg-gradient-to-r from-sky-950 to-teal-950 border border-sky-500/30">
+            <div class="text-xs text-sky-200 font-semibold">Adyar, Chennai · Mon–Sat 9:30 AM – 8 PM</div>
+            <div class="text-lg font-extrabold text-white mt-1">CarePlus Dental &amp; Implant Centre</div>
+            <div class="text-xs text-slate-200 mt-1">Dr. Priya Sundaram, MDS · 12+ Years Experience</div>
+          </div>
+          <div class="space-y-2.5">
+            <div class="text-xs font-bold uppercase tracking-wider text-neon-cyan">Key Treatments</div>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <div class="p-3 rounded-xl bg-navy-950/70 border border-white/10 text-white font-medium"><i class="fa-solid fa-check text-neon-green mr-1.5"></i>Painless Root Canal</div>
+              <div class="p-3 rounded-xl bg-navy-950/70 border border-white/10 text-white font-medium"><i class="fa-solid fa-check text-neon-green mr-1.5"></i>Teeth Whitening</div>
+              <div class="p-3 rounded-xl bg-navy-950/70 border border-white/10 text-white font-medium"><i class="fa-solid fa-check text-neon-green mr-1.5"></i>Dental Implants</div>
+              <div class="p-3 rounded-xl bg-navy-950/70 border border-white/10 text-white font-medium"><i class="fa-solid fa-check text-neon-green mr-1.5"></i>Braces &amp; Aligners</div>
+            </div>
+          </div>
+          <a href="#contact" onclick="closeDemoModal(); selectService('Website');" class="w-full py-3.5 rounded-full font-bold text-sm btn-neon-shimmer flex items-center justify-center gap-2">
+            <i class="fa-regular fa-calendar-check"></i>
+            <span>Build This for Your Clinic</span>
+          </a>
+        `
+      }
+    };
+
+    const demoModal = document.getElementById('demo-modal');
+    function openDemoModal(type) {
+      const data = demoData[type];
+      if (!data) return;
+      document.getElementById('demo-modal-title').textContent = data.title;
+      document.getElementById('demo-modal-body').innerHTML = data.html;
+      demoModal.classList.remove('hidden');
+      demoModal.classList.add('flex');
+    }
+    function closeDemoModal() {
+      demoModal.classList.add('hidden');
+      demoModal.classList.remove('flex');
+    }
+
+    // 10. Privacy Policy Modal
+    const privacyModal = document.getElementById('privacy-modal');
+    function openPrivacyModal() {
+      privacyModal.classList.remove('hidden');
+      privacyModal.classList.add('flex');
+    }
+    function closePrivacyModal() {
+      privacyModal.classList.add('hidden');
+      privacyModal.classList.remove('flex');
+    }
+
+    [demoModal, privacyModal].forEach(modal => {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        }
+      });
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeDemoModal();
+        closePrivacyModal();
+        closeDrawer();
+      }
+    });
+
+    // 11. Contact Form Submission & Validation
+    const contactForm = document.getElementById('contact-form');
+    const formError = document.getElementById('form-error');
+    const formSuccess = document.getElementById('form-success');
+    const waPrefillLink = document.getElementById('wa-prefill-link');
+    const resetFormBtn = document.getElementById('reset-form-btn');
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const businessType = document.getElementById('businessType').value.trim() || 'Local Business';
+      const service = document.getElementById('service').value;
+      const message = document.getElementById('message').value.trim();
+
+      if (!name || !phone) {
+        formError.classList.remove('hidden');
+        return;
+      }
+
+      formError.classList.add('hidden');
+      const waText = encodeURIComponent(
+        `Hi MavGrow! My name is ${name} (${phone}). Business: ${businessType}. Interested in: ${service}.${message ? ' Details: ' + message : ''}`
+      );
+      waPrefillLink.href = `https://wa.me/919800000000?text=${waText}`;
+
+      contactForm.classList.add('hidden');
+      formSuccess.classList.remove('hidden');
+    });
+
+    resetFormBtn.addEventListener('click', () => {
+      contactForm.reset();
+      formSuccess.classList.add('hidden');
+      contactForm.classList.remove('hidden');
+    });
+
+    // 12. Scroll Reveal Animation
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+  </script>
+</body>
+</html>

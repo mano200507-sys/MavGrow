@@ -199,7 +199,7 @@ export function Header({
           }}
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-            <div className="header-inner flex items-center justify-between gap-4">
+            <div className="header-inner flex items-center justify-between gap-2 xl:gap-4">
               {/* Brand Logo */}
               <a
                 href="#top"
@@ -215,13 +215,13 @@ export function Header({
 
               {/* Floating Glass Navigation Dock (Desktop) */}
               <nav
-                className="hidden lg:flex items-center gap-1 px-2 py-1.5 rounded-full nav-dock text-[13.5px] font-semibold"
+                className="hidden lg:flex items-center gap-0.5 xl:gap-1 px-1.5 xl:px-2 py-1.5 rounded-full nav-dock text-[12.5px] xl:text-[13.5px] font-semibold"
                 aria-label="Primary Navigation"
               >
                 <a
                   href="#top"
                   onMouseEnter={() => setOpenDropdown(null)}
-                  className={`nav-pill px-3.5 py-2 rounded-full whitespace-nowrap shrink-0 ${
+                  className={`nav-pill px-2.5 xl:px-3.5 py-2 rounded-full whitespace-nowrap shrink-0 ${
                     activeSection === 'top' ? 'active' : ''
                   }`}
                 >
@@ -235,7 +235,7 @@ export function Header({
                 >
                   <a
                     href="#services"
-                    className={`nav-pill px-3.5 py-2 rounded-full inline-flex items-center gap-1.5 focus:outline-none whitespace-nowrap shrink-0 cursor-pointer ${
+                    className={`nav-pill px-2.5 xl:px-3.5 py-2 rounded-full inline-flex items-center gap-1 focus:outline-none whitespace-nowrap shrink-0 cursor-pointer ${
                       activeSection === 'services' ? 'active' : ''
                     }`}
                     aria-expanded={openDropdown === 'services'}
@@ -249,7 +249,7 @@ export function Header({
                 <a
                   href="#process"
                   onMouseEnter={() => setOpenDropdown(null)}
-                  className={`nav-pill px-3.5 py-2 rounded-full whitespace-nowrap shrink-0 ${
+                  className={`nav-pill px-2.5 xl:px-3.5 py-2 rounded-full whitespace-nowrap shrink-0 ${
                     activeSection === 'process' ? 'active' : ''
                   }`}
                 >
@@ -264,7 +264,7 @@ export function Header({
                 >
                   <a
                     href="#work"
-                    className={`nav-pill px-3.5 py-2 rounded-full inline-flex items-center gap-1.5 focus:outline-none whitespace-nowrap shrink-0 cursor-pointer ${
+                    className={`nav-pill px-2.5 xl:px-3.5 py-2 rounded-full inline-flex items-center gap-1 focus:outline-none whitespace-nowrap shrink-0 cursor-pointer ${
                       activeSection === 'work' ? 'active' : ''
                     }`}
                     aria-expanded={openDropdown === 'work'}
@@ -320,7 +320,7 @@ export function Header({
                 <a
                   href="#about"
                   onMouseEnter={() => setOpenDropdown(null)}
-                  className={`nav-pill px-3.5 py-2 rounded-full whitespace-nowrap shrink-0 ${
+                  className={`nav-pill px-2.5 xl:px-3.5 py-2 rounded-full whitespace-nowrap shrink-0 ${
                     activeSection === 'about' ? 'active' : ''
                   }`}
                 >
@@ -329,7 +329,7 @@ export function Header({
                 <a
                   href="#faq"
                   onMouseEnter={() => setOpenDropdown(null)}
-                  className={`nav-pill px-3.5 py-2 rounded-full whitespace-nowrap shrink-0 ${
+                  className={`nav-pill px-2.5 xl:px-3.5 py-2 rounded-full whitespace-nowrap shrink-0 ${
                     activeSection === 'faq' ? 'active' : ''
                   }`}
                 >
@@ -338,7 +338,7 @@ export function Header({
                 <a
                   href="#contact"
                   onMouseEnter={() => setOpenDropdown(null)}
-                  className={`nav-pill px-3.5 py-2 rounded-full whitespace-nowrap shrink-0 ${
+                  className={`nav-pill px-2.5 xl:px-3.5 py-2 rounded-full whitespace-nowrap shrink-0 ${
                     activeSection === 'contact' ? 'active' : ''
                   }`}
                 >
@@ -347,7 +347,7 @@ export function Header({
               </nav>
 
               {/* Right Action Cluster */}
-              <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+              <div className="flex items-center gap-1.5 xl:gap-2.5 shrink-0">
                 {/* Day & Night Mode Toggle */}
                 <button
                   type="button"
@@ -395,11 +395,12 @@ export function Header({
 
                 <a
                   href="#contact"
-                  className="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-extrabold btn-neon-shimmer whitespace-nowrap shrink-0"
+                  className="hidden sm:inline-flex items-center gap-1.5 xl:gap-2 px-3.5 xl:px-5 py-2.5 rounded-full text-xs xl:text-sm font-extrabold btn-neon-shimmer whitespace-nowrap shrink-0"
                 >
-                  <CalendarCheck className="w-4 h-4" />
-                  <span>Get a Free Consultation</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <CalendarCheck className="w-4 h-4 shrink-0" />
+                  <span className="lg:hidden xl:inline">Get a Free Consultation</span>
+                  <span className="hidden lg:inline xl:hidden">Free Consultation</span>
+                  <ArrowRight className="w-3.5 h-3.5 shrink-0" />
                 </a>
 
                 <button

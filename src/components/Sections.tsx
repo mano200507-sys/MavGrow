@@ -1046,10 +1046,14 @@ export function ContactSection({
                       name="service"
                       value={selectedService}
                       onChange={(e) => onChangeService(e.target.value as ServiceOption)}
-                      className="w-full px-4 py-3.5 rounded-xl bg-slate-50 dark:bg-navy-950/90 border border-slate-300 dark:border-white/15 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500 dark:focus:border-neon-green transition-colors"
+                      className="w-full px-4 py-3.5 rounded-xl bg-slate-50 dark:bg-[#040B1A] border border-slate-300 dark:border-white/15 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500 dark:focus:border-neon-green transition-colors [color-scheme:light] dark:[color-scheme:dark]"
                     >
                       {SERVICE_SELECT_OPTIONS.map((option) => (
-                        <option key={option} value={option}>
+                        <option
+                          key={option}
+                          value={option}
+                          className="bg-white text-slate-900 dark:bg-[#040B1A] dark:text-white"
+                        >
                           {option}
                         </option>
                       ))}
@@ -1132,13 +1136,13 @@ export function ContactSection({
 
 export function Footer({ onOpenPrivacyModal }: { onOpenPrivacyModal: () => void }) {
   return (
-    <footer className="bg-white dark:bg-navy-950 border-t border-slate-200 dark:border-white/10 pt-10 pb-20 sm:pt-12 sm:pb-12 md:pt-14 md:pb-10">
+    <footer className="bg-white dark:bg-navy-950 border-t border-slate-200 dark:border-white/10 pt-10 pb-24 sm:pt-12 sm:pb-24 md:pt-14 md:pb-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row items-center md:items-center justify-between gap-7 md:gap-8 pb-8 md:pb-10 border-b border-slate-200 dark:border-white/10 text-center md:text-left">
-          <div className="space-y-2.5 md:space-y-3 max-w-sm">
+        <div className="flex flex-col lg:flex-row items-center justify-between gap-6 xl:gap-8 pb-8 md:pb-10 border-b border-slate-200 dark:border-white/10 text-center lg:text-left">
+          <div className="space-y-2.5 md:space-y-3 max-w-xs lg:max-w-[220px] xl:max-w-xs">
             <a
               href="#top"
-              className="inline-flex items-center justify-center md:justify-start gap-2.5 group"
+              className="inline-flex items-center justify-center lg:justify-start gap-2.5 group"
               aria-label="MavGrow Home"
             >
               <MavGrowLogoMark
@@ -1147,58 +1151,58 @@ export function Footer({ onOpenPrivacyModal }: { onOpenPrivacyModal: () => void 
               />
               <MavGrowWordmark size="sm" />
             </a>
-            <p className="text-[13.5px] sm:text-sm leading-relaxed text-slate-500 dark:text-slate-400 max-w-[260px] md:max-w-none mx-auto md:mx-0">
+            <p className="text-[13.5px] sm:text-sm leading-relaxed text-slate-500 dark:text-slate-400 max-w-[260px] lg:max-w-none mx-auto lg:mx-0">
               MavGrow — Digital Growth for Local Businesses in Tiruvallur.
             </p>
           </div>
 
-          <div className="grid grid-cols-2 w-full max-w-xs sm:max-w-none sm:w-auto sm:flex sm:flex-wrap items-center justify-center md:justify-start gap-x-2 gap-y-1 sm:gap-x-6 sm:gap-y-2 text-sm text-slate-600 dark:text-slate-300">
+          <div className="grid grid-cols-2 w-full max-w-xs sm:max-w-none sm:w-auto sm:flex sm:flex-wrap lg:flex-nowrap items-center justify-center gap-x-2 gap-y-1 sm:gap-x-3.5 xl:gap-x-6 sm:gap-y-2 text-[13px] xl:text-sm text-slate-600 dark:text-slate-300">
             <a
               href="#services"
-              className="py-2 sm:py-0 rounded-lg hover:bg-slate-100/80 dark:hover:bg-white/5 sm:hover:bg-transparent dark:sm:hover:bg-transparent hover:text-emerald-600 dark:hover:text-neon-green transition-colors"
+              className="py-2 sm:py-0 whitespace-nowrap rounded-lg hover:bg-slate-100/80 dark:hover:bg-white/5 sm:hover:bg-transparent dark:sm:hover:bg-transparent hover:text-emerald-600 dark:hover:text-neon-green transition-colors"
             >
               Services
             </a>
             <a
               href="#process"
-              className="py-2 sm:py-0 rounded-lg hover:bg-slate-100/80 dark:hover:bg-white/5 sm:hover:bg-transparent dark:sm:hover:bg-transparent hover:text-emerald-600 dark:hover:text-neon-green transition-colors"
+              className="py-2 sm:py-0 whitespace-nowrap rounded-lg hover:bg-slate-100/80 dark:hover:bg-white/5 sm:hover:bg-transparent dark:sm:hover:bg-transparent hover:text-emerald-600 dark:hover:text-neon-green transition-colors"
             >
               Process
             </a>
             <a
               href="#work"
-              className="py-2 sm:py-0 rounded-lg hover:bg-slate-100/80 dark:hover:bg-white/5 sm:hover:bg-transparent dark:sm:hover:bg-transparent hover:text-emerald-600 dark:hover:text-neon-green transition-colors"
+              className="py-2 sm:py-0 whitespace-nowrap rounded-lg hover:bg-slate-100/80 dark:hover:bg-white/5 sm:hover:bg-transparent dark:sm:hover:bg-transparent hover:text-emerald-600 dark:hover:text-neon-green transition-colors"
             >
               Live Demos
             </a>
             <a
               href="#about"
-              className="py-2 sm:py-0 rounded-lg hover:bg-slate-100/80 dark:hover:bg-white/5 sm:hover:bg-transparent dark:sm:hover:bg-transparent hover:text-emerald-600 dark:hover:text-neon-green transition-colors"
+              className="py-2 sm:py-0 whitespace-nowrap rounded-lg hover:bg-slate-100/80 dark:hover:bg-white/5 sm:hover:bg-transparent dark:sm:hover:bg-transparent hover:text-emerald-600 dark:hover:text-neon-green transition-colors"
             >
               About
             </a>
             <a
               href="#faq"
-              className="py-2 sm:py-0 rounded-lg hover:bg-slate-100/80 dark:hover:bg-white/5 sm:hover:bg-transparent dark:sm:hover:bg-transparent hover:text-emerald-600 dark:hover:text-neon-green transition-colors"
+              className="py-2 sm:py-0 whitespace-nowrap rounded-lg hover:bg-slate-100/80 dark:hover:bg-white/5 sm:hover:bg-transparent dark:sm:hover:bg-transparent hover:text-emerald-600 dark:hover:text-neon-green transition-colors"
             >
               FAQ
             </a>
             <a
               href="#contact"
-              className="py-2 sm:py-0 rounded-lg hover:bg-slate-100/80 dark:hover:bg-white/5 sm:hover:bg-transparent dark:sm:hover:bg-transparent hover:text-emerald-600 dark:hover:text-neon-green transition-colors"
+              className="py-2 sm:py-0 whitespace-nowrap rounded-lg hover:bg-slate-100/80 dark:hover:bg-white/5 sm:hover:bg-transparent dark:sm:hover:bg-transparent hover:text-emerald-600 dark:hover:text-neon-green transition-colors"
             >
               Contact
             </a>
             <button
               type="button"
               onClick={onOpenPrivacyModal}
-              className="col-span-2 sm:col-span-1 py-2 sm:py-0 rounded-lg hover:bg-slate-100/80 dark:hover:bg-white/5 sm:hover:bg-transparent dark:sm:hover:bg-transparent hover:text-emerald-600 dark:hover:text-neon-green transition-colors cursor-pointer"
+              className="col-span-2 sm:col-span-1 py-2 sm:py-0 whitespace-nowrap rounded-lg hover:bg-slate-100/80 dark:hover:bg-white/5 sm:hover:bg-transparent dark:sm:hover:bg-transparent hover:text-emerald-600 dark:hover:text-neon-green transition-colors cursor-pointer"
             >
               Privacy Policy
             </button>
           </div>
 
-          <div className="flex items-center justify-center gap-3">
+          <div className="flex items-center justify-center gap-2.5 xl:gap-3 shrink-0">
             <a
               href="#contact"
               aria-label="Instagram"
